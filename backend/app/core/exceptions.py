@@ -4,7 +4,7 @@ from fastapi import HTTPException, status
 class TranscriptTooShortError(HTTPException):
     def __init__(self):
         super().__init__(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail="Transcript is too short to generate a meaningful SOAP note. Please provide more context.",
         )
 
@@ -12,7 +12,7 @@ class TranscriptTooShortError(HTTPException):
 class TranscriptTooLongError(HTTPException):
     def __init__(self):
         super().__init__(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail="Transcript exceeds maximum allowed length. Please shorten the input.",
         )
 

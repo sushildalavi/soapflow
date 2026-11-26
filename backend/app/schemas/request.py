@@ -16,7 +16,7 @@ class GenerateRequest(BaseModel):
     )
     mode: Optional[Literal["openai", "anthropic", "ollama", "groq", "mlx", "demo"]] = Field(
         default=None,
-        description="Override generation mode: openai | anthropic | ollama | demo",
+        description="Override generation mode: openai | anthropic | ollama | groq | mlx | demo",
     )
 
     @field_validator("transcript")

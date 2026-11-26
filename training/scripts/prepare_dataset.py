@@ -137,7 +137,7 @@ def main():
             if (i + 1) % 10 == 0:
                 print(f"  Processed {i + 1} examples...")
 
-    print(f"\nDone!")
+    print("\nDone!")
     print(f"  Written: {written} examples")
     print(f"  Skipped: {skipped} examples (missing data)")
     if generated > 0:

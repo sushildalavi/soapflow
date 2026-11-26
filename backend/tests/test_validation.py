@@ -1,5 +1,4 @@
 """Tests for the validation service."""
-import pytest
 from app.services.validator import validate_transcript, validate_soap_note
 from app.schemas.response import SOAPNote, WarningSeverity
 

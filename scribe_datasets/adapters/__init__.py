@@ -5,7 +5,7 @@ Tiers (per the SOAPFlow dataset stack plan):
   Tier 1 — gold dialogue↔note: aci_bench, mts_dialog, primock57
   Tier 2 — synthetic scale:     notechat, augmented_notes, omi_health
   Tier 3 — note style only:     mimic_note, mtsamples
-  Always available:             synthetic
+  Local file (not committed):   synthetic
   Legacy / not recommended:     meddialog (Q&A, weak SOAP signal)
 """
 from scribe_datasets.adapters.aci_bench_adapter import ACIBenchAdapter

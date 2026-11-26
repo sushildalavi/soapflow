@@ -40,6 +40,17 @@ def _get_jwt_secret_key() -> str:
     return secret_key
 
 
+def require_jwt_configured() -> None:
+    """Answer 503 before an auth route does any work if no usable key is set."""
+    try:
+        _get_jwt_secret_key()
+    except RuntimeError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=str(exc),
+        ) from exc
+
+
 # ─── Schemas ─────────────────────────────────────────────────────────────────
 
 class TokenData(BaseModel):
@@ -67,20 +78,25 @@ def verify_password(plain: str, hashed: str) -> bool:
 
 # ─── Token Utilities ──────────────────────────────────────────────────────────
 
-def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
+def _encode_token(data: dict, token_type: str, lifetime: timedelta) -> str:
     payload = data.copy()
-    expire = datetime.now(timezone.utc) + (
-        expires_delta or timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
-    )
-    payload.update({"exp": expire, "type": "access"})
+    # RFC 7519 defines "sub" as a string, and python-jose rejects anything else
+    # at decode time.
+    if "sub" in payload:
+        payload["sub"] = str(payload["sub"])
+    expire = datetime.now(timezone.utc) + lifetime
+    payload.update({"exp": expire, "type": token_type})
     return jwt.encode(payload, _get_jwt_secret_key(), algorithm=ALGORITHM)
+
+
+def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
+    return _encode_token(
+        data, "access", expires_delta or timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    )
 
 
 def create_refresh_token(data: dict) -> str:
-    payload = data.copy()
-    expire = datetime.now(timezone.utc) + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS)
-    payload.update({"exp": expire, "type": "refresh"})
-    return jwt.encode(payload, _get_jwt_secret_key(), algorithm=ALGORITHM)
+    return _encode_token(data, "refresh", timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS))
 
 
 def decode_token(token: str) -> dict:

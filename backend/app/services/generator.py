@@ -304,11 +304,6 @@ def _generate_demo(transcript: str) -> tuple[dict, str]:
     lower_transcript = transcript.lower()
 
     # --- Subjective ---
-    cc_keywords = ["chief complaint", "brings you in", "what's wrong", "how can i help",
-                   "feeling", "pain", "hurt", "ache", "symptom", "complaint", "today"]
-    hpi_keywords = ["started", "began", "since", "days", "weeks", "hours", "ago",
-                    "worse", "better", "severe", "mild", "moderate", "radiates"]
-
     patient_lines = [l for l in lines if l.lower().startswith("patient:") or l.lower().startswith("pt:")]
     subjective_parts = []
 
@@ -420,13 +415,6 @@ async def generate_soap(
 ) -> tuple[SOAPNote, GenerationMetadata]:
     start = perf_counter()
     mode = mode_override or settings.generation_mode
-
-    # Auto-detect mode from available keys if mode is "demo" but keys exist
-    if mode == "demo":
-        if settings.openai_api_key:
-            mode = "openai"
-        elif settings.anthropic_api_key:
-            mode = "anthropic"
 
     if mode == "openai":
         data, model_name = await _generate_openai(transcript)

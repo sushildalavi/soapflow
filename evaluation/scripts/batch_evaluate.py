@@ -241,7 +241,7 @@ def main():
             print(f"[{i+1}/{len(examples)}] {example_id} ({source}) — {example.get('chief_complaint', '')}".rstrip(" —"))
 
             if not transcript or len(transcript) < 50:
-                print(f"  Skipping: transcript too short")
+                print("  Skipping: transcript too short")
                 results.append({"id": example_id, "source": source, "error": "Transcript too short"})
                 continue
 
@@ -306,7 +306,7 @@ def main():
         json.dump(report, f, indent=2, ensure_ascii=False)
 
     print(f"\n{'='*50}")
-    print(f"EVALUATION COMPLETE")
+    print("EVALUATION COMPLETE")
     print(f"{'='*50}")
     print(f"Total examples:    {stats['total_examples']}")
     print(f"Successful:        {stats['successful_generations']}")
@@ -317,7 +317,7 @@ def main():
     if "avg_processing_time_ms" in stats:
         print(f"Avg time:          {stats['avg_processing_time_ms']:.0f}ms")
     if per_source:
-        print(f"\nPer-source breakdown:")
+        print("\nPer-source breakdown:")
         for src, s in per_source.items():
             r = s.get("avg_rouge_l")
             print(

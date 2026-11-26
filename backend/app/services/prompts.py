@@ -91,18 +91,3 @@ Requirements:
 - Do NOT invent any information not present in the transcript
 
 Return ONLY the JSON object with keys: subjective, objective, assessment, plan."""
-
-
-# ---------------------------------------------------------------------------
-# Specialty-specific system prompt overrides (optional future use)
-# ---------------------------------------------------------------------------
-
-SYSTEM_PROMPT_EMERGENCY = """You are SOAPFlow, an expert clinical documentation AI for emergency medicine.
-Focus on: chief complaint, acuity/triage level, time-sensitive findings, critical interventions, and disposition plan.
-""" + SYSTEM_PROMPT
-
-SYSTEM_PROMPT_MENTAL_HEALTH = """You are SOAPFlow, an expert clinical documentation AI for behavioral health and psychiatry.
-For the Subjective section, include: mood, affect, cognition, SI/HI assessment, substance use, and psychosocial stressors.
-For the Assessment, include: DSM-5 diagnostic impression and GAF/PHQ-9/GAD-7 scores if mentioned.
-For the Plan, include: medication management, therapy modalities, safety planning, and crisis resources.
-""" + SYSTEM_PROMPT

@@ -2,8 +2,7 @@
 Schemas for history endpoints.
 """
 from pydantic import BaseModel, Field
-from typing import Optional, Any
-from datetime import datetime
+from typing import Optional
 
 
 class SaveNoteRequest(BaseModel):

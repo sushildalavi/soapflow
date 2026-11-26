@@ -1,0 +1,3 @@
+{"text": "Synthetic record. MRN: 000000. Visit on 01/02/2000. Call 555-010-0000.", "expected_redacted": "Synthetic record. [MRN]. Visit on [DATE]. Call [PHONE].", "phi_terms": ["000000", "01/02/2000", "555-010-0000"]}
+{"text": "Synthetic record. The patient is 93 years old with SSN 000-00-0000 on file.", "expected_redacted": "Synthetic record. The patient is [AGE>89] with SSN [SSN] on file.", "phi_terms": ["93 years old", "000-00-0000"]}
+{"text": "Synthetic record. Jane Placeholder reports a mild cough.", "expected_redacted": "Synthetic record. [PERSON] reports a mild cough.", "phi_terms": ["Jane Placeholder"]}

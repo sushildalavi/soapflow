@@ -95,7 +95,7 @@ class SOAPNoteRecord(Base):
 
 
 class AuditLog(Base):
-    """HIPAA-compliant audit trail — records access events, never PHI content."""
+    """Request audit trail: access metadata only, never request or response bodies."""
     __tablename__ = "audit_logs"
 
     id = Column(Integer, primary_key=True, index=True)
