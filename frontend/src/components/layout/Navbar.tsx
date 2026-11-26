@@ -52,7 +52,7 @@ export function Navbar({ onToggleHistory, onToggleSettings, historyCount }: Navb
             </a>
 
             <a
-              href="https://github.com/sushildalavi/SOAPFlow"
+              href="https://github.com/sushildalavi/soapflow"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"

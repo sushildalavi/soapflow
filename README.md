@@ -1,6 +1,6 @@
-# SOAPFlow
+# soapflow
 
-SOAPFlow turns a doctor-patient transcript into a SOAP note (Subjective,
+soapflow turns a doctor-patient transcript into a SOAP note (Subjective,
 Objective, Assessment, Plan). It has a FastAPI backend, a React frontend and
 scripts for fine-tuning and evaluating note-generation models.
 

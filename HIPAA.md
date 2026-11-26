@@ -1,6 +1,6 @@
 # HIPAA status
 
-SOAPFlow is a research and portfolio project. It is not HIPAA compliant, has had
+soapflow is a research and portfolio project. It is not HIPAA compliant, has had
 no risk assessment, and must not be used with protected health information.
 
 ## What exists
