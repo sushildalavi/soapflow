@@ -1,4 +1,5 @@
 """Tests for the SOAP generation endpoint."""
+import pytest
 
 SAMPLE_TRANSCRIPT = """
 Doctor: What brings you in today?
@@ -64,6 +65,19 @@ def test_generate_rejects_too_short_transcript(client):
         json={"transcript": "short", "mode": "demo"},
     )
     assert response.status_code in [400, 422]
+
+
+@pytest.mark.parametrize(
+    ("transcript", "expected_detail"),
+    [("x" * 20, "too short"), ("word " * 5000, "maximum allowed length")],
+)
+def test_generate_enforces_length_limits(client, transcript, expected_detail):
+    response = client.post(
+        "/api/v1/generate",
+        json={"transcript": transcript, "mode": "demo"},
+    )
+    assert response.status_code == 422
+    assert expected_detail in response.json()["detail"]
 
 
 def test_generate_rejects_invalid_mode(client):
