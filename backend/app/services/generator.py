@@ -304,11 +304,6 @@ def _generate_demo(transcript: str) -> tuple[dict, str]:
     lower_transcript = transcript.lower()
 
     # --- Subjective ---
-    cc_keywords = ["chief complaint", "brings you in", "what's wrong", "how can i help",
-                   "feeling", "pain", "hurt", "ache", "symptom", "complaint", "today"]
-    hpi_keywords = ["started", "began", "since", "days", "weeks", "hours", "ago",
-                    "worse", "better", "severe", "mild", "moderate", "radiates"]
-
     patient_lines = [l for l in lines if l.lower().startswith("patient:") or l.lower().startswith("pt:")]
     subjective_parts = []
 

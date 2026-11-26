@@ -1,7 +1,6 @@
 """
 History API routes — CRUD for persisted SOAP notes.
 """
-from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 

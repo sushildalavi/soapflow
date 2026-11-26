@@ -4,18 +4,11 @@ Abstract base class for dataset adapters.
 Each adapter loads a dataset and returns (transcript, soap_note) pairs
 in a normalized format, ready for training or evaluation.
 
-Supported datasets (via adapters):
-- MedNLI: medical NLI pairs (indirect relevance)
-- MTSamples: clinical notes (reverse — note → transcript not available, but useful for note style)
-- MedDialog: patient-physician dialogues  [RECOMMENDED for SOAP]
-- HealthcareNLU: intent classification
-- Custom synthetic dataset (included in data/synthetic/)
-
-To add a new dataset:
-1. Create a new file in datasets/adapters/
+To add a dataset:
+1. Create a new file in scribe_datasets/adapters/
 2. Inherit from BaseDatasetAdapter
-3. Implement `load()` and `__iter__()`
-4. Register in the ADAPTER_REGISTRY
+3. Implement `load()`, `__iter__()`, `__len__()` and `name`
+4. Register it in ADAPTER_REGISTRY
 """
 from abc import ABC, abstractmethod
 from dataclasses import dataclass

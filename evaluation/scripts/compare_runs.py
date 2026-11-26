@@ -66,7 +66,7 @@ def _fmt(v, digits=4) -> str:
 
 def _render(rows: list[dict], reports: list[tuple[str, dict]]) -> str:
     lines = [
-        f"# SOAPFlow evaluation comparison",
+        "# SOAPFlow evaluation comparison",
         "",
         f"Generated: {datetime.now().isoformat(timespec='seconds')}",
         "",
