@@ -41,7 +41,7 @@ Open the frontend in your browser and paste a transcript.
 
 ## Portfolio Proof
 
-- Architecture and evaluation: [docs/PORTFOLIO_PROOF.md](/Users/sushildalavi/Desktop/Github/SOAPFlow/docs/PORTFOLIO_PROOF.md)
-- Verified metrics: [evaluation/reports/comparison.md](/Users/sushildalavi/Desktop/Github/SOAPFlow/evaluation/reports/comparison.md) and [evaluation/reports/demo_results.json](/Users/sushildalavi/Desktop/Github/SOAPFlow/evaluation/reports/demo_results.json)
+- Architecture and evaluation: [docs/PORTFOLIO_PROOF.md](docs/PORTFOLIO_PROOF.md)
+- Verified metrics: [evaluation/reports/comparison.md](evaluation/reports/comparison.md) and [evaluation/reports/demo_results.json](evaluation/reports/demo_results.json)
 - Demo and local mode: use the quick start commands above and keep the default path local-first
 - Test commands: backend pytest, frontend `npm run build`
