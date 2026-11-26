@@ -4,7 +4,7 @@ JWT-based auth with bcrypt password hashing and role-based access control.
 Roles: admin | doctor | nurse
 """
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel, EmailStr, field_validator
+from pydantic import BaseModel, field_validator
 from sqlalchemy.orm import Session
 
 from app.db.database import get_db
@@ -16,12 +16,18 @@ from app.core.auth import (
     create_refresh_token,
     decode_token,
     get_current_user,
+    require_jwt_configured,
     TokenData,
     TokenResponse,
     VALID_ROLES,
 )
 
-router = APIRouter(prefix="/auth", tags=["Authentication"])
+router = APIRouter(
+    prefix="/auth",
+    tags=["Authentication"],
+    # Checked first so that registration never stores a user it cannot sign in.
+    dependencies=[Depends(require_jwt_configured)],
+)
 
 
 # ─── Request / Response Schemas ──────────────────────────────────────────────
@@ -123,7 +129,7 @@ def refresh_token(request: RefreshRequest, db: Session = Depends(get_db)) -> Tok
     if payload.get("type") != "refresh":
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token type.")
 
-    user = db.query(User).filter(User.id == payload["sub"]).first()
+    user = db.query(User).filter(User.id == int(payload["sub"])).first()
     if not user:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found.")
 

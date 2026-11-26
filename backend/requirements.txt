@@ -12,6 +12,8 @@ anthropic==0.34.2
 # ─── Authentication ──────────────────────────────────────────────────────────
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
+# passlib 1.7.4 raises on every hash with bcrypt 5, so hold the last release it supports cleanly.
+bcrypt==4.0.1
 
 # ─── Database ────────────────────────────────────────────────────────────────
 sqlalchemy==2.0.36
