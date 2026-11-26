@@ -18,7 +18,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Evaluate SOAPFlow de-identification on synthetic PHI fixtures.")
     parser.add_argument(
         "--input",
-        default=str(ROOT / "data" / "synthetic_phi_examples.jsonl"),
+        default=str(BACKEND_ROOT / "tests" / "fixtures" / "synthetic_phi_examples.jsonl"),
         help="Path to the synthetic PHI JSONL fixture.",
     )
     parser.add_argument("--output", default="")
