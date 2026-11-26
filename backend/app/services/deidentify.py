@@ -89,7 +89,8 @@ def deidentify_text(text: str, language: str = "en") -> str:
     Falls back to regex patterns if Presidio is not installed.
 
     Returns redacted text with placeholder tags like [PERSON], [DATE_TIME].
-    NEVER raises — always returns something safe even on failure.
+    Presidio errors fall back to the regex patterns, which do not catch names or
+    addresses, so the result is not guaranteed to be free of PHI.
     """
     if not text or not text.strip():
         return text

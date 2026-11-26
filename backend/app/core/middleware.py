@@ -47,7 +47,7 @@ class RequestIDMiddleware(BaseHTTPMiddleware):
             ip=request.client.host if request.client else None,
         )
 
-        # Async audit log write (fire-and-forget, non-blocking)
+        # Written synchronously before the response is returned; failures are ignored.
         if request.url.path not in _SKIP_AUDIT:
             _write_audit_log(request, response.status_code, duration_ms, request_id)
 

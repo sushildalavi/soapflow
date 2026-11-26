@@ -1,6 +1,6 @@
 """
 SOAPFlow API — Clinical Documentation Assistant
-FastAPI application entry point — production-grade configuration.
+FastAPI application entry point.
 """
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
@@ -32,9 +32,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="SOAPFlow API",
     description=(
-        "Production-grade clinical AI: audio transcription via Whisper, "
-        "SOAP generation via GPT-4o/Claude, RAG semantic search via Qdrant, "
-        "JWT auth with RBAC, real-time SSE streaming."
+        "Research API that turns clinical transcripts into SOAP notes. "
+        "Only the authentication routes check identity; do not send real patient data."
     ),
     version=settings.app_version,
     lifespan=lifespan,
@@ -45,7 +44,7 @@ app = FastAPI(
         {"name": "Authentication", "description": "JWT register/login/refresh/profile"},
         {"name": "Transcription", "description": "Whisper audio-to-text"},
         {"name": "Generation", "description": "SOAP note generation (batch + streaming)"},
-        {"name": "Search", "description": "RAG semantic search over note history"},
+        {"name": "Search", "description": "Similarity search over indexed notes"},
         {"name": "History", "description": "CRUD for persisted SOAP notes"},
         {"name": "Evaluation", "description": "ROUGE/BLEU/BERTScore evaluation"},
         {"name": "Demo", "description": "Sample transcripts for testing"},

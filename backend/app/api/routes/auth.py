@@ -1,7 +1,7 @@
 """
 Authentication routes — register, login, refresh, profile.
-JWT-based auth with bcrypt password hashing and role-based access control.
-Roles: admin | doctor | nurse
+JWT-based auth with bcrypt password hashing.
+Roles (admin | doctor | nurse) are chosen at registration.
 """
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, field_validator

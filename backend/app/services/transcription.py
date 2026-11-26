@@ -1,6 +1,6 @@
 """
 Whisper audio transcription service.
-Supports OpenAI Whisper API (gpt-4o-mini-transcribe) and local faster-whisper.
+Uses the OpenAI Whisper API (whisper-1).
 """
 import io
 import time

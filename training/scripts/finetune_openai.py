@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Fine-tune a GPT model on SOAPFlow SOAP note generation data.
-Integrates with MLflow for experiment tracking and model registry.
+Optionally tracks the job in MLflow.
 
 Prerequisites:
     pip install openai mlflow

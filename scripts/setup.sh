@@ -38,7 +38,7 @@ PYTHON_VERSION=$(python3 --version | cut -d' ' -f2 | cut -d'.' -f1,2)
 print_success "Python $PYTHON_VERSION found"
 
 if ! command -v node &> /dev/null; then
-    echo "Error: Node.js 18+ is required. Please install from https://nodejs.org"
+    echo "Error: Node.js 20.19+ or 22.12+ is required. Please install from https://nodejs.org"
     exit 1
 fi
 
@@ -66,6 +66,7 @@ if [ ! -f ".env" ]; then
     print_warn "Created backend/.env from .env.example"
     echo "  → Edit backend/.env to add your OpenAI or Anthropic API keys (optional)"
     echo "  → Demo mode works without any API keys"
+    echo "  → Set JWT_SECRET_KEY (openssl rand -hex 32) to use the auth routes"
 else
     print_success "backend/.env already exists"
 fi

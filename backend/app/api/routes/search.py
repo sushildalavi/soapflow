@@ -1,6 +1,6 @@
 """
 Semantic search endpoint — POST /api/v1/search
-RAG-powered retrieval of similar past SOAP notes using Qdrant + ClinicalBERT.
+Similarity search over notes embedded in Qdrant.
 """
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
@@ -37,17 +37,10 @@ class SearchResponse(BaseModel):
 @router.post("/search", response_model=SearchResponse, tags=["Search"])
 async def semantic_search(request: SearchRequest) -> SearchResponse:
     """
-    Retrieve semantically similar past SOAP notes using RAG.
+    Return up to top_k indexed notes ranked by cosine similarity.
 
-    Uses ClinicalBERT (S-PubMedBert-MS-MARCO) embeddings stored in Qdrant
-    to find the most relevant historical clinical notes for a given query.
-
-    Use cases:
-    - Find similar patient presentations before generating a new note
-    - Retrieve reference notes for evaluation
-    - Clinical decision support context retrieval
-
-    Returns up to top_k results sorted by cosine similarity score.
+    Nothing in the application indexes saved notes yet, so results are empty
+    unless the collection is filled separately.
     """
     results: list[SearchResult] = search_similar_notes(
         query=request.query,
