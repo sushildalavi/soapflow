@@ -59,8 +59,8 @@ def test_explicit_demo_stream_stays_local(client, provider_calls, monkeypatch) -
     assert provider_calls == []
 
 
-def test_server_default_still_uses_a_configured_provider(client, provider_calls) -> None:
+def test_server_default_stays_local_even_when_a_provider_is_configured(client, provider_calls) -> None:
     client.post("/api/v1/generate", json={"transcript": TRANSCRIPT})
     client.get("/api/v1/stream", params={"transcript": TRANSCRIPT})
 
-    assert provider_calls == ["generate", "stream"]
+    assert provider_calls == []

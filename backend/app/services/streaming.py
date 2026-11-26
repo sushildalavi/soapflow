@@ -63,12 +63,6 @@ async def generate_sse_stream(
       data: {"type": "error", "message": "..."}   — error occurred
     """
     mode = mode_override or settings.generation_mode
-    # Same rule as generate_soap: an explicit "demo" request stays local.
-    if mode_override is None and mode == "demo":
-        mode = "openai" if settings.openai_api_key else (
-            "anthropic" if settings.anthropic_api_key else "demo"
-        )
-
     start_ms = time.time() * 1000
     log.info("stream_start", mode=mode)
 

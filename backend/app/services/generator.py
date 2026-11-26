@@ -416,14 +416,6 @@ async def generate_soap(
     start = perf_counter()
     mode = mode_override or settings.generation_mode
 
-    # A server default of "demo" upgrades to a hosted provider when its key is set.
-    # An explicit "demo" request never does, so the transcript stays local.
-    if mode_override is None and mode == "demo":
-        if settings.openai_api_key:
-            mode = "openai"
-        elif settings.anthropic_api_key:
-            mode = "anthropic"
-
     if mode == "openai":
         data, model_name = await _generate_openai(transcript)
     elif mode == "anthropic":

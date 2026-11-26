@@ -43,9 +43,10 @@ React UI  ->  FastAPI  ->  generator  ->  demo rules, OpenAI, Anthropic,
 | `mlx` | mlx-lm, optionally with a LoRA adapter | Apple Silicon, `pip install mlx-lm` |
 
 A request may name a mode. If it does not, the server uses `GENERATION_MODE`.
-When that default is `demo` and an OpenAI or Anthropic key is configured, the
-server uses the hosted provider instead, so the transcript leaves the machine. A
-request that explicitly asks for `demo` always stays local.
+When that default is `demo`, generation stays local even if hosted-provider
+keys are configured. Hosted providers must be selected explicitly with
+`GENERATION_MODE` or a request-level `mode`; this prevents test and demo
+transcripts from leaving the machine accidentally.
 
 More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
