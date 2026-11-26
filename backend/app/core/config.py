@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     app_version: str = "1.0.0"
     debug: bool = False
     database_url: str = DEFAULT_DATABASE_URL
+
+    # JWT authentication. Keep empty by default so local non-auth/demo use can
+    # start, but auth operations fail clearly until a key is configured.
+    jwt_secret_key: SecretStr = SecretStr("")
 
     # API Keys (optional — falls back to demo mode)
     openai_api_key: str = ""

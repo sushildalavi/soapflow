@@ -10,17 +10,34 @@ from passlib.context import CryptContext
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel
+from app.core.config import settings
 
 # ─── Configuration ────────────────────────────────────────────────────────────
-SECRET_KEY = "soapflow-secret-key-change-in-production-use-env-var"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 REFRESH_TOKEN_EXPIRE_DAYS = 7
+MIN_JWT_SECRET_KEY_LENGTH = 32
 
 VALID_ROLES = {"admin", "doctor", "nurse"}
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 bearer_scheme = HTTPBearer(auto_error=False)
+
+
+def _get_jwt_secret_key() -> str:
+    """Return the configured JWT key or fail with an actionable message."""
+    secret_key = settings.jwt_secret_key.get_secret_value().strip()
+    if not secret_key:
+        raise RuntimeError(
+            "JWT_SECRET_KEY is not configured. Set it in backend/.env or the "
+            "process environment before using JWT authentication."
+        )
+    if len(secret_key) < MIN_JWT_SECRET_KEY_LENGTH:
+        raise RuntimeError(
+            "JWT_SECRET_KEY must be at least 32 characters long; generate a "
+            "unique value for this environment."
+        )
+    return secret_key
 
 
 # ─── Schemas ─────────────────────────────────────────────────────────────────
@@ -56,19 +73,19 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -
         expires_delta or timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     )
     payload.update({"exp": expire, "type": "access"})
-    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+    return jwt.encode(payload, _get_jwt_secret_key(), algorithm=ALGORITHM)
 
 
 def create_refresh_token(data: dict) -> str:
     payload = data.copy()
     expire = datetime.now(timezone.utc) + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS)
     payload.update({"exp": expire, "type": "refresh"})
-    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+    return jwt.encode(payload, _get_jwt_secret_key(), algorithm=ALGORITHM)
 
 
 def decode_token(token: str) -> dict:
     try:
-        return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        return jwt.decode(token, _get_jwt_secret_key(), algorithms=[ALGORITHM])
     except JWTError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

@@ -25,6 +25,15 @@ make frontend
 
 Open the frontend in your browser and paste a transcript.
 
+## Configuration
+
+The backend reads local settings from `backend/.env`; start from
+`backend/.env.example`. JWT authentication requires a unique key. Generate one
+for local development with `openssl rand -hex 32` and set it as
+`JWT_SECRET_KEY`. If it is missing or shorter than 32 characters, JWT
+operations fail clearly. Do not use a sample or placeholder value in
+production; inject the production key through a managed secret store.
+
 ## Features
 
 - Audio or text input
