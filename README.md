@@ -34,6 +34,23 @@ for local development with `openssl rand -hex 32` and set it as
 operations fail clearly. Do not use a sample or placeholder value in
 production; inject the production key through a managed secret store.
 
+## Docker
+
+Compose reads variables from a `.env` file next to `docker-compose.yml`:
+
+```bash
+cp .env.example .env    # set GRAFANA_ADMIN_PASSWORD and JWT_SECRET_KEY
+docker compose up --build
+```
+
+`GRAFANA_ADMIN_PASSWORD` is required. `JWT_SECRET_KEY` is only needed for the
+auth routes. All published ports listen on `127.0.0.1`.
+
+Earlier revisions committed a Grafana admin password and a JWT signing key.
+Both remain in Git history and must not be reused. Grafana reads the password
+only when it creates its data volume, so for an existing volume reset it with
+`docker compose exec grafana grafana cli admin reset-admin-password <new>`.
+
 ## Features
 
 - Audio or text input
